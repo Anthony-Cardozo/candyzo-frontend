@@ -13,12 +13,24 @@ export default function Home({ isModalOpen, onOpenModal }) {
 
   return (
     <div className="body">
-      <div className="hero-section">
-        <div className="hero-text">
-          <p>Your Favorite Candy, Drenched in Chamoy & Love.</p>
-          <Link to="/shop"><button className="btn">Shop Now!</button></Link>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow">Small batch · Big flavor</span>
+            <h1 className="hero-title">Sweet, sour, spicy — Cardozo Enchilados</h1>
+            <p className="hero-subtitle">Handmade gummies drenched in signature chamoy and chili. Bold, playful, and unforgettable.</p>
+            <Link to="/shop" className="hero-cta-link">
+              <button className="btn-primary hero-cta">Shop Now</button>
+            </Link>
+          </div>
+          <div className="hero-media">
+            <picture>
+              <source srcSet="/WatermelonHome.jpg" type="image/jpeg" />
+              <img src="/WatermelonHome.jpg" alt="Assorted chamoy-coated gummies" loading="eager" />
+            </picture>
+          </div>
         </div>
-      </div>
+      </section>
 
       <div className="best-sellers">
         <h2>Best Sellers</h2>
@@ -31,13 +43,13 @@ export default function Home({ isModalOpen, onOpenModal }) {
             <p>No best sellers found.</p>
           )}
         </div>
-        <Link to="/shop"><button className="btn">View All</button></Link>
+        <Link to="/shop"><button className="btn-primary">View All</button></Link>
       </div>
       
       <div className="hero-section2">
         <div className="learn-more">
           <p>What's backstage?</p>
-          <Link to="/about"><button className="learn-more-btn">Learn More</button></Link>
+          <Link to="/about"><button className="btn-primary learn-more-btn">Learn More</button></Link>
         </div>
       </div>
     </div>
