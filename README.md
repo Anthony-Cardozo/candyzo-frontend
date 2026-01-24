@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# Candyzo Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Check out my website: cardozo-enchilados.com
 
-## Available Scripts
+Candyzo is a React-based storefront for browsing candy products, managing a cart, and kicking off checkout. The app is built with Create React App, uses React Router for routing, and integrates with a backend API plus third-party services for checkout and contact messaging.
 
-In the project directory, you can run:
+## What’s inside
+**Core features**
+- Browse featured and shop listings, view product details, and manage a cart in a modal overlay.
+- Persist cart state in local storage via the cart context provider.
+- Trigger Stripe Checkout sessions for cart items using the backend checkout endpoint.
+- Contact form powered by EmailJS for customer inquiries.
 
-### `npm start`
+**Tech stack**
+- React 19 + React Router 7
+- Create React App tooling
+- Axios for API access, Stripe.js, EmailJS
+- CSS organized by page/component styles
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+src/
+components/   # Shared UI like NavBar, Footer, cart Modal
+context/      # CartContext state + helpers
+data/         # Local product data
+hooks/        # Custom hooks (product fetching)
+pages/        # Route-level pages (Home, Shop, About, Contact, Product, Checkout)
+services/     # API clients + helpers
+styles/       # Shared/global styles
+```
 
-### `npm test`
+## Backend integration
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The frontend expects a backend at `https://candyzo-backend.onrender.com` for product data and Stripe checkout session creation. Update `src/services/api.js` (and the checkout fetch in `Modal.js`) if your backend URL differs.
+	
+## Getting started
 
-### `npm run build`
+```bash
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Other useful scripts:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build
+npm test
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Notes
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Stripe publishable key and EmailJS service/template IDs are currently hardcoded in the source. For production, consider moving them to environment variables and updating the components accordingly.
