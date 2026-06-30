@@ -13,7 +13,8 @@ export default function About() {
       <div className="about-section">
         <img src="fundraiser.jpeg" alt="Chamoy Candy" className="about-image" />
         <p className="about-text">
-          Cardozo Enchilados began in 2023 with a craving — not just for candy, but for connection. What started as a kitchen experiment soon became a hit with friends and family, and we knew we had something special. 
+          Cardozo Enchilados began in 2023 with a craving — not just for candy, but for connection. What started as a kitchen experiment soon became a hit with friends and family, and we knew we had something special.
+          The business is a true family effort — built and grown by Anthony and Andrew Cardozo, two brothers who turned a shared love of chamoy candy into something real.
           We mix tradition, love, and our own signature chamoy to create a candy experience like no other.
         </p>
       </div>
@@ -23,7 +24,11 @@ export default function About() {
         <p className="about-text">
           Every batch is handcrafted in small quantities to ensure freshness. Our candy is drenched in a secret chamoy and spice blend that hits the perfect balance of sweet, tangy, and spicy. Whether it's your first time or your fiftieth — it always hits.
         </p>
-        <img src="Andrew-Thumbs.jpeg" alt="Chamoy Mix" className="about-image" />
+        <figure className="about-figure">
+          <img src="Andrew-Thumbs.jpeg" alt="Andrew Cardozo" className="about-image" />
+          <figcaption className="about-caption">Andrew Cardozo, Founder</figcaption>
+          <p className="about-caption">Always curious about new flavors and bringing our yummy candies to you.</p>
+        </figure>
       </div>
 
       <h2 className="faq-title">FAQs</h2>

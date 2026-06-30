@@ -70,6 +70,26 @@
   border-radius: 12px;
 }
 
+.about-figure {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 400px;
+}
+
+.about-figure .about-image {
+  max-width: 100%;
+}
+
+.about-caption {
+  font-size: 0.9rem;
+  color: #666;
+  font-family: 'Open Sans', sans-serif;
+  text-align: center;
+}
+
 /* Text */
 .about-text {
   flex: 1;
