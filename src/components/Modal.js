@@ -7,6 +7,7 @@ import { FaTrashAlt } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import { loadStripe} from '@stripe/stripe-js';
+import { createCheckoutSession } from "../services/api";
 
 const stripePromise = loadStripe('pk_live_51R3jYnK9J2aQKpCkUKgyeGshCeFhEPDD2rYGZDB2ohKntmAENaKPozHuYIi7EnHLdN813339M2PaE5ZiSCE70Cvz00eadGqauT');
 
@@ -67,41 +68,15 @@ export default function Modal({isVisible, onClose}) {
     try {
       const stripe = await stripePromise;
 
-      console.log("🛒 Sending items:", cart.items.map(cartItem => {
-        const product = products.find(p => p._id === cartItem.id);
-        return {
-          price: product.price,
-          quantity: cartItem.quantity
-        };
-      }));
-
-      const response = await fetch('https://candyzo-backend.onrender.com/create-checkout-session', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          items: cart.items.map(cartItem => {
-            const product = products.find(p => p._id === cartItem.id);
-            console.log(product);
-            return {
-              price: product.price,
-              quantity: cartItem.quantity
-           };
-          }),
-        }),
-      });
-
-      console.log("🛒 Sending items:", cart.items.map(cartItem => {
-        const product = products.find(p => p._id === cartItem.id);
-        return {
-          price: product.price,
-          quantity: cartItem.quantity
-        };
-      }));
-
-
-      const data = await response.json();
+      const data = await createCheckoutSession(
+        cart.items.map(cartItem => {
+          const product = products.find(p => p._id === cartItem.id);
+          return {
+            price: product.price,
+            quantity: cartItem.quantity,
+          };
+        })
+      );
 
       if(data.sessionID) {
         const result = await stripe.redirectToCheckout({

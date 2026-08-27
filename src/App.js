@@ -7,7 +7,6 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Product from './pages/Product';
 import Footer from './components/Footer';
-import Checkout from "./pages/Checkout";
 import './App.css'
 import CartProvider from "./context/CartContext";
 import Bar from "./components/Bar";
