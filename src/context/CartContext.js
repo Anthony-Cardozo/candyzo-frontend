@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect } from 'react';
-import products from '../data/products'
+import catalog from '../data/catalog'
 
 export const CartContext = createContext({
     items: [],
@@ -79,10 +79,9 @@ export function CartProvider({children}) {
 
     function getTotalCost() {
         let total = 0;
-        cartProducts.map((cartItem) => {
-            //const productData = getProductData(cartItem.id);
-            //total+=productData.price*cartItem.quantity;
-           total+=products[cartItem.id-1].price*cartItem.quantity;
+        cartProducts.forEach((cartItem) => {
+            const product = catalog.find(p => p._id === cartItem.id);
+            total += (product?.price_amount ?? 0) * cartItem.quantity;
         })
         return total;
     }

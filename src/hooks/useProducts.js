@@ -1,28 +1,10 @@
-import { useState, useEffect } from 'react';
-import { getCandies } from '../services/api';
+import catalog from '../data/catalog';
 
+// The catalog is static, so there is nothing to fetch. The shape of the return
+// value is kept identical to the old fetching version so that every call site
+// (Modal.js, Product.js, Home.js, Shop.js) works unchanged.
 function useProducts() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    const fetchBest = async () => {
-      try {
-        const response = await getCandies();///candies/best-sellers
-        setProducts(response);
-        console.log(response);
-        setLoading(false);
-      } catch (err) {
-        setError(err);
-        setLoading(false);
-      }
-    };
-
-    fetchBest();
-  }, []);
-
-  return { products, loading, error };
+  return { products: catalog, loading: false, error: null };
 }
 
 export default useProducts;

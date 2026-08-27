@@ -1,53 +1,77 @@
-# Candyzo Frontend
+# Candyzo
 
-Check out my website: cardozo-enchilados.com
+Storefront for Cardozo Enchilados — chamoy-covered candy, sold online.
 
-Candyzo is a React-based storefront for browsing candy products, managing a cart, and kicking off checkout. The app is built with Create React App, uses React Router for routing, and integrates with a backend API plus third-party services for checkout and contact messaging.
+Live at **https://cardozo-enchilados.com**
 
-## What’s inside
-**Core features**
-- Browse featured and shop listings, view product details, and manage a cart in a modal overlay.
-- Persist cart state in local storage via the cart context provider.
-- Trigger Stripe Checkout sessions for cart items using the backend checkout endpoint.
-- Contact form powered by EmailJS for customer inquiries.
+One repo, one deployment. The React storefront and the single serverless
+function that creates Stripe Checkout sessions live and deploy together on
+Vercel. There is no database and no separate backend service.
 
-**Tech stack**
-- React 19 + React Router 7
-- Create React App tooling
-- Axios for API access, Stripe.js, EmailJS
-- CSS organized by page/component styles
-
-## Project structure
+## Structure
 
 ```
-src/
-components/   # Shared UI like NavBar, Footer, cart Modal
-context/      # CartContext state + helpers
-data/         # Local product data
-hooks/        # Custom hooks (product fetching)
-pages/        # Route-level pages (Home, Shop, About, Contact, Product, Checkout)
-services/     # API clients + helpers
-styles/       # Shared/global styles
+api/create-checkout-session.js   Vercel serverless function (CommonJS)
+public/product-images/           product photos, named <product _id>.jpeg
+src/data/catalog.js              the 12 products — replaces the database
+src/                             React app (Create React App)
+vercel.json                      SPA rewrite so client-side routes resolve
 ```
 
-## Backend integration
-
-The frontend expects a backend at `https://candyzo-backend.onrender.com` for product data and Stripe checkout session creation. Update `src/services/api.js` (and the checkout fetch in `Modal.js`) if your backend URL differs.
-	
-## Getting started
+## Local development
 
 ```bash
 npm install
-npm start
+cp .env.example .env.local     # then fill in the values
+vercel dev                     # serves the app AND the api/ function
 ```
 
-Other useful scripts:
+Use `vercel dev`, not `npm start`. `npm start` runs only the React dev server,
+so `/api/create-checkout-session` returns 404 and checkout cannot be tested.
 
-```bash
-npm run build
-npm test
-```
+`npm run build` produces the production bundle and is what CI/Vercel runs.
+It fails on lint errors.
 
-## Notes
+## Environment variables
 
-- Stripe publishable key and EmailJS service/template IDs are currently hardcoded in the source. For production, consider moving them to environment variables and updating the components accordingly.
+Set these in the Vercel dashboard for both Production and Preview, and in
+`.env.local` for local development.
+
+| Variable | Scope | Notes |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | server | Read by the serverless function. **Never** prefix with `REACT_APP_`. |
+| `SITE_URL` | server | Base URL for Stripe success/cancel redirects. |
+
+> **Critical:** Create React App inlines every `REACT_APP_*` variable into the
+> client bundle at build time. Naming the Stripe secret key
+> `REACT_APP_STRIPE_SECRET_KEY` would publish it to every visitor. The two
+> server-side variables above must not carry that prefix.
+
+The Stripe **publishable** key (`pk_live_...`) is currently hardcoded in
+`src/components/Modal.js`. That is safe — publishable keys are meant to be
+public.
+
+## Adding or changing a product
+
+1. Add the photo to `public/product-images/` named `<_id>.jpeg`.
+2. Add the matching record to `src/data/catalog.js`.
+3. Create the product and price in Stripe; put the Price ID in the `price` field.
+4. Commit and push. Vercel redeploys.
+
+`price` holds a **Stripe Price ID**, not a number, despite the name.
+`price_amount` is the display price and must be kept in sync with what Stripe
+actually charges.
+
+## Deployment
+
+Vercel builds `main` to production automatically. Every branch and pull request
+gets a preview deployment.
+
+To roll back, promote a previous deployment from the Vercel Deployments tab —
+that is faster than reverting a commit.
+
+## History
+
+This repo was formerly `candyzo-frontend`. The Express + MongoDB backend that
+lived at `candyzo-backend` was folded in here, and its git history is preserved
+in this repo's history.
