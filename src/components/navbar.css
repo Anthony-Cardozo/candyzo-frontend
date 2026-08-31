@@ -1,7 +1,7 @@
 /* ========== GENERAL NAVBAR ========== */
 .navbar {
-  background-color: #ede3cc;
-  color: rgb(38, 38, 38);
+  background-color: var(--brand-creme);
+  color: var(--brand-gray-900);
   padding: 15px 20px;
   position: sticky;
   top: 0;
@@ -59,14 +59,14 @@
 
 .navbar-link {
   text-decoration: none;
-  color: black;
+  color: var(--brand-gray-900);
   font-size: 1.05rem;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
 .navbar-link:hover {
-  color: #a5533f;
+  color: var(--brand-red);
 }
 
 .navbar-logo {
