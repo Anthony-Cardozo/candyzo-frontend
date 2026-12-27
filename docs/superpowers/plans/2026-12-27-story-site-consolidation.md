@@ -23,12 +23,12 @@
 - Refreshing on `/candies/gushers`: loads, not a Vercel 404.
 
 ## Tasks
-- [ ] **1. Merge histories.** Backend `main` merged with its history, then its files removed;
+- [x] **1. Merge histories.** Backend `main` merged with its history, then its files removed;
   catalogue export saved to `docs/archive/`.
-- [ ] **2. Remove the store.** Delete cart, modal, checkout pages, Stripe, axios, dead files.
-- [ ] **3. Images.** `public/images/` WebP; test that every candy's image file exists.
-- [ ] **4. Vite, data and routes.** `products`, `findBySlug(slug)`, `findByLegacyId(id)` in
+- [x] **2. Remove the store.** Delete cart, modal, checkout pages, Stripe, axios, dead files.
+- [x] **3. Images.** `public/images/` WebP; test that every candy's image file exists.
+- [x] **4. Vite, data and routes.** `products`, `findBySlug(slug)`, `findByLegacyId(id)` in
   `src/data/products.js`; route tests for gallery, detail, both redirects and Not Found.
-- [ ] **5. Contact.** `buildInquiryMessage({inquiryType, eventDate, quantity, message}) -> string`
+- [x] **5. Contact.** `buildInquiryMessage({inquiryType, eventDate, quantity, message}) -> string`
   in `src/services/inquiry.js`; tests with and without optional fields, and for failed sends.
-- [ ] **6. Verify.** Tests, production build, browser check on desktop and phone, page weight.
+- [x] **6. Verify.** Tests, production build, browser check on desktop and phone, page weight.

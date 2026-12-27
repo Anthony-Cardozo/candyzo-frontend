@@ -44,10 +44,19 @@
   text-align: center;
 }
 
-.cart-icon-container {
-  cursor: pointer;
-  justify-content: flex-end;
+.contact-icon {
+  display: flex;
+  justify-content: center;
   min-width: 48px;
+  color: inherit;
+}
+
+.mobile-menu-icon,
+.close-icon {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
 /* ========== MENU FOR DESKTOP ========== */
@@ -162,7 +171,4 @@
     display: none;
   }
 
-  .cart-icon-container {
-    position: relative;
-  }
 }

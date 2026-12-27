@@ -50,6 +50,7 @@
 }
 
 .contact-form input,
+.contact-form select,
 .contact-form textarea {
   margin-top: 6px;
   padding: 12px;
@@ -61,6 +62,7 @@
 }
 
 .contact-form input:focus,
+.contact-form select:focus,
 .contact-form textarea:focus {
   outline: none;
   border-color: #a5533f;
@@ -79,6 +81,11 @@
   transition: background-color 0.3s ease;
 }
 
+.contact-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .contact-button:hover {
   background-color: #8d4533;
 }
@@ -94,7 +101,8 @@
   }
 
   .contact-form input,
-  .contact-form textarea {
+  .contact-form select,
+.contact-form textarea {
     font-size: 14px;
   }
 

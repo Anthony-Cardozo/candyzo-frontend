@@ -1,0 +1,98 @@
+.card {
+  background-color: #fff;
+  width: 100%;
+  max-width: 320px;
+  padding: 20px;
+  margin: 15px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Wrapper — forces square shape */
+.product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Square shape */
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35); /* Zoom in */
+  border-radius: 12px;
+}
+
+/* Text */
+.product-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.view-more {
+  width: 100%;
+  display: block;
+  padding: 12px;
+  margin: 5px 0;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.view-more {
+  background-color: #a5533f;
+  color: #fff;
+}
+
+.card:hover .view-more {
+  background-color: rgb(138, 64, 45);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    max-width: 180px;
+    padding: 15px;
+  }
+
+  .product-name {
+    font-size: 1rem;
+  }
+
+
+  .view-more {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 450px) {
+  .card {
+    max-width: 90%;
+  }
+
+  .view-more {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+}

@@ -1,7 +1,6 @@
 /*home.css*/
 /* General Body Styling */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 .body {
   background-color: #ede3cc;
@@ -10,7 +9,7 @@
 /* Hero Section */
 .hero-section {
   position: relative;
-  background-image: url('../../public/WatermelonHome.jpg');
+  background-image: url('/images/home-hero.webp');
   background-size: cover;
   background-position: center;
   height: 500px;
@@ -24,7 +23,7 @@
 
 .hero-section2 {
   position: relative;
-  background-image: url('../../public/learnmorehero.jpeg');
+  background-image: url('/images/learn-more.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -53,6 +52,12 @@
   font-size: 2rem;
   font-family: 'Poppins', sans-serif;
   font-weight: lighter;
+}
+
+.btn,
+.learn-more-btn {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .btn {
