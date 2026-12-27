@@ -1,53 +1,25 @@
-# Candyzo Frontend
+# Candyzo
 
-Check out my website: cardozo-enchilados.com
+The story of Cardozo Enchilados: chamoy candy handmade in Dallas by two brothers.
+A static React site. It shows what we make and how to reach us; it does not take orders.
 
-Candyzo is a React-based storefront for browsing candy products, managing a cart, and kicking off checkout. The app is built with Create React App, uses React Router for routing, and integrates with a backend API plus third-party services for checkout and contact messaging.
-
-## What’s inside
-**Core features**
-- Browse featured and shop listings, view product details, and manage a cart in a modal overlay.
-- Persist cart state in local storage via the cart context provider.
-- Trigger Stripe Checkout sessions for cart items using the backend checkout endpoint.
-- Contact form powered by EmailJS for customer inquiries.
-
-**Tech stack**
-- React 19 + React Router 7
-- Create React App tooling
-- Axios for API access, Stripe.js, EmailJS
-- CSS organized by page/component styles
-
-## Project structure
-
-```
-src/
-components/   # Shared UI like NavBar, Footer, cart Modal
-context/      # CartContext state + helpers
-data/         # Local product data
-hooks/        # Custom hooks (product fetching)
-pages/        # Route-level pages (Home, Shop, About, Contact, Product, Checkout)
-services/     # API clients + helpers
-styles/       # Shared/global styles
-```
-
-## Backend integration
-
-The frontend expects a backend at `https://candyzo-backend.onrender.com` for product data and Stripe checkout session creation. Update `src/services/api.js` (and the checkout fetch in `Modal.js`) if your backend URL differs.
-	
-## Getting started
+## Run it
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-Other useful scripts:
+`npm test` runs the tests and `npm run build` makes the production build. Vercel deploys
+`main` using the settings in `vercel.json`.
 
-```bash
-npm run build
-npm test
-```
+## Change things
 
-## Notes
+- **Candies:** edit `src/data/products.js` and put the photo in `public/images/candies/<slug>.webp`.
+- **Photos:** resize them (about 900px) and strip metadata first. Phone photos can carry GPS location.
+- **Contact form:** sends through EmailJS; the ids are at the top of `src/pages/Contact.jsx`.
 
-- Stripe publishable key and EmailJS service/template IDs are currently hardcoded in the source. For production, consider moving them to environment variables and updating the components accordingly.
+## History
+
+This was an online store with an Express, MongoDB and Stripe backend. That code is in the git
+history (`git log -- backend`), and the last product export is in `docs/archive/`.
