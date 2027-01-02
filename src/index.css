@@ -32,7 +32,7 @@ body.modal-open .body {
 body {
   background-color: #ede3cc;
   margin: 0;
-  font-family: 'Poppins', sans-serif, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Figtree Variable', sans-serif, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -40,6 +40,6 @@ body {
 }
 
 code {
-  font-family: 'Poppins', sans-serif, source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  font-family: 'Figtree Variable', sans-serif, source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }

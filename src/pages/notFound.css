@@ -6,7 +6,7 @@
   background-color: #ede3cc;
   min-height: 75vh;
   padding: 20px;
-  font-family: 'Open Sans', sans-serif;
+  font-family: 'Figtree Variable', sans-serif;
   text-align: center;
 }
 
@@ -20,7 +20,7 @@
 }
 
 .notfound-box h1 {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Figtree Variable', sans-serif;
   font-size: 34px;
   color: #a5533f;
 }
@@ -41,7 +41,7 @@
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Figtree Variable', sans-serif;
 }
 
 .notfound-button:hover {
